@@ -5935,6 +5935,36 @@ enc_reporting_reason(spam) -> <<"urn:xmpp:reporting:spam">>.
 dec_reporting_reason(<<"urn:xmpp:reporting:abuse">>) -> abuse;
 dec_reporting_reason(<<"urn:xmpp:reporting:spam">>) -> spam.
 
+%% ==== RINGME SECTION =========
+
+-record(ringme_hint, {type :: 'no-route' | 'should-notify' | 'no-notify'}).
+-type ringme_hint() :: #ringme_hint{}.
+
+-xml(hint_no_route,
+#elem{name = <<"no-route">>,
+      xmlns = <<"urn:xmpp:ringme:hints">>,
+      module = 'xep_ringme',
+      result = {ringme_hint, 'no-route'}}).
+
+-xml(hint_should_notify,
+#elem{name = <<"should-notify">>,
+      xmlns = <<"urn:xmpp:ringme:hints">>,
+      module = 'xep_ringme',
+      result = {ringme_hint, 'should-notify'}}).
+-xml(hint_no_notify,
+#elem{name = <<"no-notify">>,
+      xmlns = <<"urn:xmpp:ringme:hints">>,
+      module = 'xep_ringme',
+      result = {ringme_hint, 'no-notify'}}).
+
+-xml(ringme_content_type,
+    #elem{name = <<"contentType">>,
+     xmlns = <<"urn:xmpp:ringme:contentType">>,
+     attrs = [#attr{name = <<"name">>, required = true}],
+     module = 'xep_ringme',
+     result = {contentType, '$name'}}).
+
+
 %% Local Variables:
 %% mode: erlang
 %% End:

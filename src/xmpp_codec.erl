@@ -643,6 +643,9 @@ get_mod(<<"info">>, <<"urn:xmpp:avatar:metadata">>) ->
 get_mod(<<"date">>,
         <<"urn:xmpp:jingle:apps:file-transfer:5">>) ->
     xep0234;
+get_mod(<<"contentType">>,
+        <<"urn:xmpp:ringme:contentType">>) ->
+    xep_ringme;
 get_mod(<<"not-allowed">>,
         <<"urn:ietf:params:xml:ns:xmpp-stanzas">>) ->
     rfc6120;
@@ -1500,6 +1503,8 @@ get_mod(<<"jingle">>, <<"urn:xmpp:jingle:1">>) ->
     xep0166;
 get_mod(<<"extensions">>, <<"urn:xmpp:bookmarks:1">>) ->
     xep0402;
+get_mod(<<"no-route">>, <<"urn:xmpp:ringme:hints">>) ->
+    xep_ringme;
 get_mod(<<"register">>,
         <<"http://gultsch.de/xmpp/drafts/unified-push">>) ->
     unifiedpush;
@@ -1620,6 +1625,8 @@ get_mod(<<"max-file-size">>,
     xep0363;
 get_mod(<<"cancel">>, <<"urn:xmpp:jingle:1">>) ->
     xep0166;
+get_mod(<<"no-notify">>, <<"urn:xmpp:ringme:hints">>) ->
+    xep_ringme;
 get_mod(<<"not-authorized">>,
         <<"urn:ietf:params:xml:ns:xmpp-streams">>) ->
     rfc6120;
@@ -1712,6 +1719,9 @@ get_mod(<<"subscribe">>, <<"urn:xmpp:mix:core:0">>) ->
 get_mod(<<"federation">>,
         <<"urn:xmpp:serverinfo:0">>) ->
     xep0485;
+get_mod(<<"should-notify">>,
+        <<"urn:xmpp:ringme:hints">>) ->
+    xep_ringme;
 get_mod(<<"first">>, <<"jabber:iq:register">>) ->
     xep0077;
 get_mod(<<"x">>,
@@ -1819,6 +1829,7 @@ get_mod({hash_used, _}) -> xep0300;
 get_mod({x509_ca_list, _}) -> xep0417;
 get_mod({occupant_id, _}) -> xep0421;
 get_mod({bind2_bound, _}) -> xep0386;
+get_mod({ringme_hint, _}) -> xep_ringme;
 get_mod({disco_items, _, _, _}) -> xep0030;
 get_mod({vcard_xupdate, _}) -> xep0153;
 get_mod({sasl2_challenge, _}) -> xep0388;
@@ -1991,6 +2002,7 @@ get_mod({idle, _}) -> xep0319;
 get_mod({sasl2_response, _}) -> xep0388;
 get_mod({sasl2_success, _, _, _}) -> xep0388;
 get_mod({sasl_upgrade, _}) -> xep0480;
+get_mod({contentType, _}) -> xep_ringme;
 get_mod({stanza_error, _, _, _, _, _}) -> rfc6120;
 get_mod({sm_resumed, _, _, _}) -> xep0198;
 get_mod({offline_item, _, _}) -> xep0013;
